@@ -1,0 +1,62 @@
+/* A live angle bar with threshold handles (components/threshold-bar.ts). */
+
+.threshold-bar {
+  position: relative;
+}
+
+.threshold-bar.vertical {
+  width: 8px;
+  height: var(--tb-length, 40vh);
+}
+
+.threshold-bar.horizontal {
+  width: var(--tb-length, 40vw);
+  height: 8px;
+}
+
+.tb-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--track) 85%, transparent);
+}
+
+.tb-centre {
+  position: absolute;
+  background: var(--muted);
+  opacity: 0.6;
+}
+
+.vertical .tb-centre {
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 1px;
+}
+
+.horizontal .tb-centre {
+  top: -4px;
+  bottom: -4px;
+  left: 50%;
+  width: 1px;
+}
+
+.tb-fill {
+  position: absolute;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.vertical .tb-fill {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0;
+}
+
+.horizontal .tb-fill {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+}

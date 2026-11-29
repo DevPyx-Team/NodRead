@@ -1,0 +1,13 @@
+# Generated or third-party files
+dist/
+target/
+node_modules/
+src-tauri/gen/
+models/
+package-lock.json
+
+# Patched third-party code, kept close to upstream
+third_party/
+
+# Markdown is formatted by hand
+*.md

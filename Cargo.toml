@@ -1,0 +1,53 @@
+# Cargo workspace: groups every Rust crate of the project so they share
+# one lock file, one `target/` build directory and common settings.
+[workspace]
+resolver = "3"
+members = ["crates/nodread-core", "src-tauri"]
+# Patched copies of third-party crates (see [patch.crates-io] below).
+exclude = ["third_party"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+authors = ["NodRead contributors"]
+repository = "https://github.com/DevPyx-Team/NodRead"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[workspace.lints.rust]
+unsafe_code = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+# A lock taken in an `if let` / `match` condition stays held for the whole
+# block; locking again inside it deadlocks. This lint catches that.
+significant_drop_in_scrutinee = "warn"
+
+# `npm run app` builds in debug mode. Optimise the image processing code and
+# every dependency anyway: unoptimised, the camera pipeline is several times
+# slower and the display lags. Our own app code stays quick to recompile.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.dev.package.nodread-core]
+opt-level = 3
+
+# Release builds favour runtime speed (the vision loop runs continuously)
+# and a small binary. Link-time optimisation stays off: it drops a symbol
+# (`__isPlatformVersionAtLeast`) that ONNX Runtime's static library needs on
+# macOS, and the heavy lifting happens inside ONNX Runtime anyway.
+[profile.release]
+codegen-units = 1
+strip = true
+panic = "abort"
+
+# `block` 0.1.6 (used by the macOS camera bindings of nokhwa) declares an
+# uninhabited extern static that future Rust versions reject; the copy in
+# third_party/block makes the type opaque instead (no other change).
+[patch.crates-io]
+block = { path = "third_party/block" }
+

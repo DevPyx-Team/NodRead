@@ -1,0 +1,31 @@
+# Rust build output
+/target/
+
+# Tauri generated files
+/src-tauri/gen/
+
+# Web interface
+/node_modules/
+/dist/
+*.tsbuildinfo
+
+# Python environments used by scripts/
+.venv/
+__pycache__/
+
+# Logs and local environment
+*.log
+npm-debug.log*
+.env
+.env.*
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+.claude
+CLAUDE.md

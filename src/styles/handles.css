@@ -1,0 +1,111 @@
+/* Draggable threshold handles (components/handles.ts): a wide, easy to grab
+   target around a small grip. On the bars (screen edges), grips point
+   inwards; on the gauges, they sit across the track. */
+
+.th-handle {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  outline: none;
+}
+
+.th-grip {
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+}
+
+/* Start threshold: hollow; full speed and page turn: filled. */
+.th-handle.start .th-grip {
+  border: 2px solid var(--accent);
+  background: var(--surface);
+}
+
+.th-handle.full .th-grip,
+.th-handle.turn .th-grip {
+  background: var(--accent);
+}
+
+.th-handle:focus-visible .th-grip {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Vertical track (tilt bar on the right edge): grips point left. */
+.handles-v .th-handle {
+  left: -36px;
+  width: 44px;
+  height: 28px;
+  justify-content: flex-end;
+  transform: translateY(-50%);
+  cursor: ns-resize;
+}
+
+.handles-v .th-grip {
+  width: 22px;
+  height: 8px;
+}
+
+/* Horizontal track (turn bar on the bottom edge): grips point up. */
+.handles-h .th-handle {
+  top: -36px;
+  width: 28px;
+  height: 44px;
+  align-items: flex-end;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+}
+
+.handles-h .th-grip {
+  width: 8px;
+  height: 22px;
+}
+
+/* On a gauge, the grip crosses the track. */
+.gauge .handles-h .th-handle {
+  top: -16px;
+  height: 44px;
+  align-items: center;
+}
+
+.gauge.compact .handles-h .th-handle {
+  top: -19px;
+}
+
+.th-value {
+  position: absolute;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.handles-v .th-value {
+  right: calc(100% + 2px);
+}
+
+.handles-h .th-value {
+  bottom: calc(100% + 2px);
+}
+
+.handles-values .th-value,
+.th-handle:hover .th-value,
+.th-handle:focus-visible .th-value,
+.th-handle.active .th-value {
+  visibility: visible;
+}
+
+/* On the compact gauges (Home), the value shows beside the handle, not over
+   the gauge's title. */
+.gauge .handles-h .th-value {
+  bottom: auto;
+  top: 50%;
+  left: calc(100% + 2px);
+  transform: translateY(-50%);
+}

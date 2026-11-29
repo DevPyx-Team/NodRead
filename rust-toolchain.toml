@@ -1,0 +1,5 @@
+# Pins the Rust toolchain used by everyone working on the project.
+# rustup reads this file and installs the right version automatically.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

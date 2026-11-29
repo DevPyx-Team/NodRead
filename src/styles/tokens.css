@@ -1,0 +1,130 @@
+/* Design tokens. Light by default; dark
+   follows the system unless a theme is forced with <html data-theme>. */
+
+@import "@fontsource-variable/inter";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+
+:root {
+  color-scheme: light;
+  --font-text: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-title: "Space Grotesk", var(--font-text);
+
+  --bg: #ffffff;
+  --sidebar: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f6f7f9;
+  --text: #15171c;
+  --text-2: #3a404b;
+  --muted: #5b6270;
+  --border: #e3e6eb;
+  --track: #e9ecf1;
+  /* Outlines of form controls and the "off" switch: at least 3:1 against
+     the backgrounds (WCAG 1.4.11). */
+  --control-border: #858c99;
+  --switch-off: #858c99;
+  --accent: #3b4fd8;
+  --accent-strong: #2a3aa8;
+  --accent-soft: #e8ebfc;
+  --on-accent: #ffffff;
+  --ok: #1f7a4d;
+  --ok-soft: #e3f4ea;
+  --warn: #9a5b00;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --shadow: 0 8px 24px rgba(10, 12, 16, 0.12);
+  --overlay-backdrop: rgba(21, 23, 28, 0.38);
+
+  --radius-s: 8px;
+  --radius: 12px;
+  --radius-l: 16px;
+  --target: 44px;
+  --speed: 150ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #20242c;
+    --sidebar: #1c2027;
+    --surface: #20242c;
+    --surface-2: #2a2f38;
+    --text: #e6e9ee;
+    --text-2: #c9ced8;
+    --muted: #a1a9b6;
+    --border: #313744;
+    --track: #2c313b;
+    --control-border: #717a8c;
+    --switch-off: #717a8c;
+    --accent: #8c9bff;
+    --accent-strong: #aeb9ff;
+    --accent-soft: #2a3156;
+    --on-accent: #181b21;
+    --ok: #4cc38a;
+    --ok-soft: #1f3a2e;
+    --warn: #e5a93b;
+    --danger: #ff8a80;
+    --danger-soft: #3a2224;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --overlay-backdrop: rgba(10, 12, 16, 0.55);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #20242c;
+  --sidebar: #1c2027;
+  --surface: #20242c;
+  --surface-2: #2a2f38;
+  --text: #e6e9ee;
+  --text-2: #c9ced8;
+  --muted: #a1a9b6;
+  --border: #313744;
+  --track: #2c313b;
+  --control-border: #717a8c;
+  --switch-off: #717a8c;
+  --accent: #8c9bff;
+  --accent-strong: #aeb9ff;
+  --accent-soft: #2a3156;
+  --on-accent: #181b21;
+  --ok: #4cc38a;
+  --ok-soft: #1f3a2e;
+  --warn: #e5a93b;
+  --danger: #ff8a80;
+  --danger-soft: #3a2224;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --overlay-backdrop: rgba(10, 12, 16, 0.55);
+}
+
+/* High contrast: stronger text, borders and accent. */
+:root[data-high-contrast] {
+  --text-2: var(--text);
+  --muted: var(--text-2);
+  --border: #6b7280;
+  --track: #c9ced8;
+  --accent: #2333b8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-high-contrast]:not([data-theme="light"]) {
+    --border: #8a93a3;
+    --track: #4a5160;
+    --accent: #b4beff;
+  }
+}
+
+:root[data-theme="dark"][data-high-contrast] {
+  --border: #8a93a3;
+  --track: #4a5160;
+  --accent: #b4beff;
+}
+
+:root[data-reduce-motion] {
+  --speed: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --speed: 0ms;
+  }
+}

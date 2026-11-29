@@ -1,0 +1,438 @@
+/* Reusable components: cards, rows, switches, segmented controls, sliders,
+   gauges, dialogs, toasts. */
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.card.soft {
+  border-color: transparent;
+  background: var(--surface-2);
+}
+
+/* A setting: title (and subtitle) on the left, control on the right. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 56px;
+  padding: 8px 20px;
+}
+
+.row + .row,
+.row-sep {
+  border-top: 1px solid var(--border);
+}
+
+.row .label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.row .title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.row .sub {
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+.row .label.with-icon {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.row .control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  max-width: 100%;
+  /* When the window is narrow (or the text large), the control goes under
+     its title, aligned right. */
+  margin-left: auto;
+}
+
+/* Switch (checkbox with role="switch") */
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 44px;
+  height: 26px;
+}
+
+.switch input {
+  position: absolute;
+  inset: -9px -0px;
+  width: 100%;
+  height: calc(100% + 18px);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.switch .track {
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  background: var(--switch-off);
+  transition: background var(--speed);
+}
+
+.switch .track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform var(--speed);
+}
+
+.switch input:checked + .track {
+  background: var(--accent);
+}
+
+.switch input:checked + .track::after {
+  transform: translateX(18px);
+}
+
+.switch input:focus-visible + .track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.switch input:disabled + .track {
+  opacity: 0.5;
+}
+
+/* Segmented control (radio group) */
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 2px;
+  padding: 4px;
+  border: 0;
+  border-radius: 10px;
+  margin: 0;
+  background: var(--track);
+}
+
+.segmented.wide {
+  display: flex;
+}
+
+.segmented.wide label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Choices stay on one line, whatever the language. */
+.segmented span {
+  white-space: nowrap;
+}
+
+.segmented.wide span {
+  padding: 0 8px;
+}
+
+.segmented label {
+  position: relative;
+  display: flex;
+}
+
+.segmented input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segmented span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 7px;
+  color: var(--text-2);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.segmented input:checked + span {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(10, 12, 16, 0.12);
+}
+
+.segmented input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Slider */
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.slider input[type="range"] {
+  width: min(240px, 50vw);
+  accent-color: var(--accent);
+}
+
+.slider output {
+  min-width: 56px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Live gauge: a centred bar with threshold marks. */
+.gauge .gauge-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.gauge .gauge-title {
+  color: var(--text-2);
+}
+
+.gauge .gauge-state {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge .bar {
+  position: relative;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--track);
+}
+
+.gauge .bar::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: var(--muted);
+  opacity: 0.6;
+}
+
+.gauge .fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  border-radius: 6px;
+  background: var(--accent);
+}
+
+.gauge .scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+.gauge.compact .bar {
+  height: 6px;
+}
+
+.gauge.compact .gauge-head {
+  margin-bottom: 6px;
+}
+
+/* Status pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  background: var(--track);
+  color: var(--text-2);
+}
+
+.pill.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.pill.bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.dot.ok {
+  background: var(--ok);
+}
+
+.dot.warn {
+  background: var(--warn);
+}
+
+.dot.bad {
+  background: var(--danger);
+}
+
+/* Dialogs */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--overlay-backdrop);
+  z-index: 50;
+}
+
+.modal {
+  width: min(480px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 24px;
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.modal h2 {
+  font-size: 1.33rem;
+  margin-bottom: 12px;
+}
+
+.modal .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 12px 10px 18px;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: var(--shadow);
+  z-index: 60;
+}
+
+.toast .link {
+  color: var(--bg);
+  font-weight: 600;
+}
+
+/* Lists of choices (apps, cards) */
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.choice .title {
+  font-weight: 600;
+}
+
+.choice .sub {
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+.choice[aria-pressed="true"],
+.choice[aria-checked="true"],
+.choice.selected {
+  border: 2px solid var(--accent);
+  padding: 11px 13px;
+  background: var(--accent-soft);
+}
+
+/* A long button label wraps rather than spilling out of a dialog. */
+.modal .btn {
+  white-space: normal;
+  text-align: center;
+}
+
+/* Hover: everything clickable shows it (pointer and a visible change). */
+.switch:hover input:not(:disabled) + .track {
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.segmented label:hover input:not(:checked, :disabled) + span {
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  color: var(--text);
+}
+
+button.choice:hover:not(:disabled, [aria-pressed="true"], [aria-checked="true"]) {
+  border-color: var(--muted);
+  background: var(--surface-2);
+}
+
+select,
+input[type="range"],
+summary {
+  cursor: pointer;
+}
+
+select:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+a:hover,
+.link:hover {
+  text-decoration-thickness: 2px;
+}

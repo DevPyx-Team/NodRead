@@ -1,0 +1,26 @@
+[package]
+name = "nodread-core"
+description = "Head-pose tracking and gesture engine behind NodRead."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+nalgebra = { version = "0.35", default-features = false, features = ["std"] }
+# Camera capture. MJPEG decoding is disabled: it pulls a heavy C library and
+# uncompressed formats (YUYV, NV12) are preferred anyway.
+nokhwa = { version = "0.10.11", default-features = false, features = ["input-native"] }
+# ONNX Runtime; prebuilt binaries are downloaded at build time.
+ort = "2.0.0-rc.15"
+serde.workspace = true
+thiserror = "2"
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+serde_json = "1"
+
+[lints]
+workspace = true
