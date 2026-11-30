@@ -121,6 +121,8 @@ impl AppState {
     pub fn new(app: &AppHandle, settings: Settings) -> Self {
         let status = Status {
             thresholds: settings.gestures_for(None),
+            // Known from the start, not only once the camera runs.
+            accessibility: crate::platform::accessibility_permission(false),
             ..Status::default()
         };
         Self {
