@@ -200,11 +200,23 @@ pub struct Permissions {
     accessibility: Permission,
 }
 
+/// The result is also stored in the shared status, so that every window sees
+/// it and later status events do not bring back an outdated value.
 #[tauri::command]
-pub fn check_permissions() -> Permissions {
+pub fn check_permissions(app: AppHandle) -> Permissions {
+    let camera = platform::camera_permission();
+    let accessibility = platform::accessibility_permission(false);
+    state(&app).update_status(&app, |st| {
+        st.accessibility = accessibility;
+        // Only a decided answer: elsewhere "not needed" would fight with the
+        // "granted" set by the running camera.
+        if matches!(camera, Permission::Granted | Permission::Denied) {
+            st.camera_permission = camera;
+        }
+    });
     Permissions {
-        camera: platform::camera_permission(),
-        accessibility: platform::accessibility_permission(false),
+        camera,
+        accessibility,
     }
 }
 

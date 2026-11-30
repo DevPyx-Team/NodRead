@@ -12,19 +12,16 @@ import type { Page } from "../page";
 
 let polling = 0;
 
-/** macOS only reports the accessibility permission when asked: check now and then. */
+/**
+ * macOS only reports the accessibility permission when asked: check now and
+ * then. The core stores the answer in the shared status, which comes back
+ * through the "status" event.
+ */
 function watchPermissions(): void {
   if (polling || !inApp) return;
-  polling = window.setInterval(() => {
-    api
-      .checkPermissions()
-      .then((p) => {
-        if (p.accessibility !== store.status.accessibility || p.camera !== store.status.cameraPermission) {
-          store.mergeStatus({ accessibility: p.accessibility, cameraPermission: p.camera });
-        }
-      })
-      .catch(() => undefined);
-  }, 1500);
+  const check = () => api.checkPermissions().catch(() => undefined);
+  void check();
+  polling = window.setInterval(check, 1500);
 }
 
 async function finish(): Promise<void> {
